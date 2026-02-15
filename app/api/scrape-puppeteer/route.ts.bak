@@ -1,0 +1,84 @@
+// import { NextResponse } from "next/server";
+// // import { resolve } from "path";
+// import puppeteer from "puppeteer";
+
+// export async function GET() {
+//     let browser;
+//     try {
+//         const baseUrl = "http://localhost:3000";
+//         browser = await puppeteer.launch({
+//             headless: true,
+//         })
+
+//         const page = await browser.newPage();
+
+//         await page.goto(baseUrl, { waitUntil: "networkidle2" });
+
+//         await new Promise((resolve) => setTimeout(resolve, 2500));
+
+//         const products = await page.evaluate(() => {
+//             const productElement = document.querySelectorAll(
+//                 "#product-list .product"
+//             );
+
+//             return Array.from(productElement).map((element) => {
+//                 return {
+//                     name: element.querySelector(".product-name")?.textContent,
+//                     price: element.querySelector(".product-price")?.textContent,
+//                     category: element.querySelector(".product-name")?.textContent,
+//                     description: element.querySelector(".product-name")?.textContent,
+//                 };
+//             });
+//         })
+
+//         const delayedContent = await page.evaluate(() => {
+//             const items = document.querySelectorAll("#delayed-content .delayed-item");
+//             return Array.from(items).map((item) => item.textContent?.trim());
+//         })
+//         // console.log("We are heree " , document.querySelectorAll("#reveal-button"));
+//         await page.click("#reveal-button");
+
+//         await new Promise((resolve) => setTimeout(resolve, 2500));
+
+//         const hiddenData = await page.evaluate(() => {
+//             const items = document.querySelectorAll("#hidden-data-list .hidden-item")
+//             return Array.from(items).map((item) => item.textContent?.trim())
+//         })
+
+//         await page.click("#load-more-button");
+
+//         await page.waitForFunction(() => !document.querySelector("#load-more-button")?.hasAttribute("disabled"))
+
+//         await new Promise((resolve) => setTimeout(resolve, 500));
+
+//         const updatedDelayedContent = await page.evaluate(() => {
+//             const items = document.querySelectorAll('#delayed-content .delayed-item')
+
+//             return Array.from(items).map((item) => item.textContent?.trim());
+//         })
+
+//         await page.type("#name", "Demo Input");
+//         await page.type("#email", "aaaaa@gmail.com");
+
+//         let alertmsg = "";
+
+//         // eslint-disable-next-line @typescript-eslint/no-explicit-any
+//         page.on("dialog", async (dailog: any) => {
+//             alertmsg = dailog.message();
+//             await dailog.accept();
+//         })
+
+//         await page.click("#submit-form");
+
+//         await new Promise((resolve) => setTimeout(resolve, 500));
+
+//         return NextResponse.json({ products, delayedContent, hiddenData, updatedDelayedContent, alertmsg })
+
+//     } catch (error) {
+//         return NextResponse.json({ message: "Something went wrong" });
+
+//     } finally {
+//         if (browser)
+//             browser.close();
+//     }
+// }
