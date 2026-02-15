@@ -20,7 +20,7 @@
     "jspdf": "^4.1.0",
     "jspdf-autotable": "^5.0.7",
     "lucide-react": "^0.484.0",
-    "next": "15.2.4",
+    "next": "^16.1.6",
     "puppeteer": "^24.34.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
